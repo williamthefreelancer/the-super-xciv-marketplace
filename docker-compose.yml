@@ -1,4 +1,3 @@
-version: "3.8"
 services:
   wordpress:
     image: bitnami/wordpress:latest
@@ -11,6 +10,10 @@ services:
       - WORDPRESS_DATABASE_USER=bn_wordpress
       - WORDPRESS_DATABASE_PASSWORD=bitnami
       - WORDPRESS_DATABASE_NAME=bitnami_wordpress
+      - WORDPRESS_USERNAME=user
+      - WORDPRESS_PASSWORD=bitnami
+      - WORDPRESS_EMAIL=user@example.com
+      - WORDPRESS_BLOG_NAME=My Blog
     volumes:
       - wordpress_data:/bitnami/wordpress
     depends_on:
