@@ -1,0 +1,16 @@
+# Docker volumes / runtime data
+wordpress_data/
+mariadb_data/
+
+# Environment and secrets
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Dependencies
+node_modules/
+vendor/
