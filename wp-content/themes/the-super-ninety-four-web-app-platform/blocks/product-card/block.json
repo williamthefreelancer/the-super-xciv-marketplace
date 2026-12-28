@@ -1,0 +1,34 @@
+{
+  "apiVersion": 3,
+  "name": "the-super-ninety-four/product-card",
+  "title": "Product Card",
+  "category": "woocommerce",
+  "icon": "store",
+  "description": "A custom product card block for marketplace listings.",
+  "attributes": {
+    "productId": {
+      "type": "number",
+      "default": 0
+    },
+    "showImage": {
+      "type": "boolean",
+      "default": true
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": true
+    },
+    "showPrice": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "editorScript": "file:./edit.js",
+  "editorStyle": "file:./style.css",
+  "style": "file:./style.css",
+  "viewContext": [ "widget", "block" ],
+  "supports": {
+    "html": false,
+    "align": [ "wide", "full" ]
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "color": {
+      "palette": [
+        {
+          "slug": "foreground",
+          "color": "#0F172A",
+          "name": "Foreground"
+        },
+        {
+          "slug": "background",
+          "color": "#FFFFFF",
+          "name": "Background"
+        },
+        {
+          "slug": "primary",
+          "color": "#2563EB",
+          "name": "Primary"
+        },
+        {
+          "slug": "secondary",
+          "color": "#64748B",
+          "name": "Secondary"
+        }
+      ],
+      "custom": true,
+      "customDuotone": true,
+      "customGradient": true
+    },
+    "typography": {
+      "customFontSize": true,
+      "lineHeight": true,
+      "fontSizes": [
+        {
+          "slug": "small",
+          "size": "0.875rem",
+          "name": "Small"
+        },
+        {
+          "slug": "medium",
+          "size": "1rem",
+          "name": "Medium"
+        },
+        {
+          "slug": "large",
+          "size": "1.25rem",
+          "name": "Large"
+        },
+        {
+          "slug": "x-large",
+          "size": "2rem",
+          "name": "X-Large"
+        }
+      ]
+    },
+    "spacing": {
+      "customPadding": true,
+      "customMargin": true,
+      "spacingScale": [
+        {
+          "slug": "30",
+          "size": "0.75rem",
+          "name": "30"
+        },
+        {
+          "slug": "40",
+          "size": "1rem",
+          "name": "40"
+        },
+        {
+          "slug": "50",
+          "size": "1.5rem",
+          "name": "50"
+        },
+        {
+          "slug": "60",
+          "size": "2rem",
+          "name": "60"
+        }
+      ]
+    },
+    "border": {
+      "customRadius": true,
+      "customWidth": true,
+      "customColor": true
+    },
+    "custom": {
+      "spacing": {
+        "paddingTop": "custom-padding-top",
+        "paddingRight": "custom-padding-right",
+        "paddingBottom": "custom-padding-bottom",
+        "paddingLeft": "custom-padding-left"
+      }
+    },
+    "blocks": {
+      "core/group": {
+        "layout": {
+          "default": {
+            "contentSize": "1200px"
+          }
+        }
+      },
+      "core/columns": {
+        "layout": {
+          "default": {
+            "contentSize": "1200px"
+          }
+        }
+      }
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--background)",
+      "text": "var(--wp--preset--color--foreground)"
+    },
+    "typography": {
+      "fontSize": "1rem",
+      "lineHeight": "1.6"
+    },
+    "spacing": {
+      "paddingTop": "var(--wp--style--block-gap)",
+      "paddingRight": "var(--wp--style--block-gap)",
+      "paddingBottom": "var(--wp--style--block-gap)",
+      "paddingLeft": "var(--wp--style--block-gap)"
+    },
+    "blocks": {
+      "core/group": {
+        "color": {
+          "background": "var(--wp--preset--color--background)"
+        }
+      },
+      "core/heading": {
+        "typography": {
+          "lineHeight": "1.2"
+        }
+      }
+    },
+    "elements": {
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--primary)"
+        }
+      }
+    }
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "area": "header",
+      "title": "Header"
+    },
+    {
+      "name": "footer",
+      "area": "footer",
+      "title": "Footer"
+    }
+  ]
+}

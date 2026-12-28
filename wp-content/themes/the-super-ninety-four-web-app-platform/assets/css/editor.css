@@ -1,0 +1,42 @@
+/* Editor styles for the block editor */
+.wp-block-group {
+  margin: 0;
+}
+
+.wp-block-heading {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wp-block-post-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.wp-block-query-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.wp-block-post-excerpt {
+  font-size: 0.95rem;
+  color: var(--wp--preset--color--secondary);
+}
+
+.wp-block-button__link {
+  background-color: var(--wp--preset--color--primary);
+  color: #ffffff;
+  border-radius: 0;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+}
+
+.wp-block-navigation {
+  font-size: 0.95rem;
+}
+
+.wp-block-post-date {
+  font-size: 0.875rem;
+  font-style: italic;
+}

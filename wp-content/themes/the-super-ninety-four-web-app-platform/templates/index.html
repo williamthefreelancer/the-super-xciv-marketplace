@@ -1,0 +1,10 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"is-layout-flow wp-block-template-part-is-layout-flow"} /-->
+<!-- wp:group {"align":"full","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull is-layout-constrained wp-block-group-is-layout-constrained"><div class="wp-block-group alignwide is-layout-flow wp-block-group-is-layout-flow"><h1 class="wp-block-query-title" style="margin-bottom:var(--wp--preset--spacing--50);">Latest posts</h1>
+<!-- wp:query {"queryId":0,"query":{"perPage":100,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"is-layout-flow wp-block-query-is-layout-flow","layout":{"type":"default"}} -->
+<ul class="wp-block-query__list is-layout-flow wp-block-query__list-is-layout-flow"><!-- wp:post-template -->
+<li class="wp-block-post-template__item wp-block-post has-background-color has-foreground-color is-layout-flow wp-block-post-is-layout-flow"><h2 class="wp-block-post-title"><a><?php esc_html_e( 'Post Title', 'the-super-ninety-four-web-app-platform' ); ?></a></h2><div class="wp-block-post-excerpt"><p class="wp-block-post-excerpt__excerpt"><?php esc_html_e( 'Post excerpt.', 'the-super-ninety-four-web-app-platform' ); ?></p></div><div class="wp-block-group is-layout-flow wp-block-group-is-layout-flow"><div class="wp-block-post-date has-small-font-size" style="font-style:italic;font-weight:400;"><time><?php echo esc_html( get_the_date() ); ?></time></div></div></li>
+<!-- /wp:post-template --></ul>
+<!-- /wp:query --></div></div>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"is-layout-flow wp-block-template-part-is-layout-flow"} /-->

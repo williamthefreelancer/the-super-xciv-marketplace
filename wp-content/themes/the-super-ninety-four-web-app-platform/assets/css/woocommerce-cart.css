@@ -1,0 +1,237 @@
+/* WooCommerce Cart & Checkout styles for TSN theme */
+.tsn-cart-notice {
+  background: #dbeafe;
+  border-left: 4px solid #3b82f6;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.tsn-cart-summary {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+.tsn-cart-summary__item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tsn-cart-summary__item:last-child {
+  border-bottom: none;
+}
+
+.tsn-cart-summary__label {
+  color: #64748b;
+  font-size: 0.9375rem;
+}
+
+.tsn-cart-summary__value {
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.tsn-btn-proceed-checkout {
+  background: #D4AF37;
+  color: #0F172A;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 1rem;
+}
+
+.tsn-btn-proceed-checkout:hover {
+  background: #B89B2F;
+  color: #0F172A;
+}
+
+.tsn-cart-count {
+  background: #10B981;
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.tsn-checkout-login {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.tsn-checkout-security {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  color: #166534;
+}
+
+.tsn-order-review-notice {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+  color: #92400e;
+}
+
+.woocommerce table.cart,
+.woocommerce #content table.cart,
+.woocommerce-page table.cart {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+}
+
+.woocommerce table.cart th,
+.woocommerce table.cart td {
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.woocommerce table.cart th {
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.woocommerce .cart-totals {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.woocommerce .cart-totals h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #0F172A;
+}
+
+.woocommerce .cart-totals table {
+  width: 100%;
+}
+
+.woocommerce .cart-totals th,
+.woocommerce .cart-totals td {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.woocommerce .cart-totals .shipping td,
+.woocommerce .cart-totals .total td {
+  font-weight: 700;
+}
+
+.woocommerce .checkout {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.woocommerce form.checkout {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 2rem;
+}
+
+.woocommerce form.checkout h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #0F172A;
+}
+
+.woocommerce form.checkout .form-row {
+  margin-bottom: 1.5rem;
+}
+
+.woocommerce form.checkout .form-row label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #334155;
+}
+
+.woocommerce form.checkout .form-row input,
+.woocommerce form.checkout .form-row select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+
+.woocommerce form.checkout .form-row input:focus,
+.woocommerce form.checkout .form-row select:focus {
+  border-color: #D4AF37;
+  outline: none;
+}
+
+.woocommerce form.checkout #place_order {
+  background: #D4AF37;
+  color: #0F172A;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+}
+
+.woocommerce form.checkout #place_order:hover {
+  background: #B89B2F;
+}
+
+.tsn-product-data-panel {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+}
+
+.tsn-product-data-panel .form-field {
+  margin-bottom: 1rem;
+}
+
+.tsn-product-data-panel label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #334155;
+}
+
+.tsn-product-data-panel input,
+.tsn-product-data-panel select,
+.tsn-product-data-panel textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+}
+
+.tsn-product-data-panel p.description {
+  font-size: 0.8125rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+}

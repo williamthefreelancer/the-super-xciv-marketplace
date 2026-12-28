@@ -1,0 +1,18 @@
+/*
+Theme Name: the-super-ninety-four-web-app-platform
+Theme URI: https://example.com/the-super-ninety-four-web-app-platform
+Author: the-super-ninety-four-web-app-platform
+Author URI: https://example.com
+Description: Headless WordPress theme for the the-super-ninety-four-web-app-platform Nuxt frontend. Provides WPGraphQL support and theme scaffolding.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: the-super-ninety-four-web-app-platform
+Tags: headless, graphql, custom-theme
+*/
+
+/* Minimal theme styles - frontend is rendered by Nuxt */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
