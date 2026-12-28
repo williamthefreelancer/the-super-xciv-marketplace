@@ -31,14 +31,14 @@ class TSN_Product_Membership extends WC_Product {
         return true;
     }
 
-    public function get_regular_price() {
+    public function get_regular_price( $context = 'view' ) {
         $price = get_post_meta( $this->get_id(), '_tsn_membership_price', true );
-        return '' !== $price ? $price : parent::get_regular_price();
+        return '' !== $price ? $price : parent::get_regular_price( $context );
     }
 
-    public function get_sale_price() {
+    public function get_sale_price( $context = 'view' ) {
         $price = get_post_meta( $this->get_id(), '_tsn_membership_sale_price', true );
-        return '' !== $price ? $price : parent::get_sale_price();
+        return '' !== $price ? $price : parent::get_sale_price( $context );
     }
 
     public function get_duration() {
@@ -76,9 +76,14 @@ class TSN_Product_Subscription extends WC_Product {
         return true;
     }
 
-    public function get_regular_price() {
+    public function get_regular_price( $context = 'view' ) {
         $price = get_post_meta( $this->get_id(), '_tsn_subscription_price', true );
-        return '' !== $price ? $price : parent::get_regular_price();
+        return '' !== $price ? $price : parent::get_regular_price( $context );
+    }
+
+    public function get_sale_price( $context = 'view' ) {
+        $price = get_post_meta( $this->get_id(), '_tsn_subscription_sale_price', true );
+        return '' !== $price ? $price : parent::get_sale_price( $context );
     }
 
     public function get_billing_interval() {
