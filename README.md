@@ -45,7 +45,7 @@ cp .env.example .env   # optional
 # Start the stack
 docker compose up -d
 
-# WordPress: http://localhost:8080
+# WordPress: http://localhost:8080 (auto-installs on first run)
 # Nuxt frontend: http://localhost:3000
 
 # Stop and remove volumes
@@ -69,9 +69,10 @@ Connects to WordPress GraphQL at `http://localhost:8080/graphql` via the `useWpG
 
 1. Builds the Nuxt frontend image
 2. Starts WordPress + MariaDB + Nuxt via Docker Compose
-3. Verifies WordPress admin (`/wp-admin/index.php`) responds
-4. Verifies Nuxt frontend (`:3000`) responds
-5. Tears down the stack
+3. Installs WordPress on first boot (one-shot `wordpress-setup` service) and waits for it
+4. Verifies WordPress is installed (`/wp-login.php` returns 200)
+5. Verifies Nuxt frontend (`:3000`) responds
+6. Tears down the stack
 
 ## Environment Variables
 

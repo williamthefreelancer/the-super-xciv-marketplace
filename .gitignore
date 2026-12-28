@@ -45,6 +45,10 @@ wp-settings.php
 wp-content/plugins/*/vendor/
 wp-content/themes/*/vendor/
 
+# WordPress default plugins copied into the bind-mounted plugins directory by the official image
+wp-content/plugins/akismet/
+wp-content/plugins/hello.php
+
 # WordPress uploads / cache / runtime
 wp-content/uploads/
 wp-content/cache/

@@ -34,9 +34,53 @@ services:
       - mariadb_data:/var/lib/mysql
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
-      interval: 10s
+      interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 30
+      start_period: 60s
+
+  wordpress-setup:
+    image: wordpress:cli
+    depends_on:
+      wordpress:
+        condition: service_started
+    volumes:
+      - wordpress_data:/var/www/html
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: mariadb:3306
+      WORDPRESS_DB_USER: ${WP_DB_USER:-suprxcivmarketplace}
+      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD:-Sx94eventsco5@}
+      WORDPRESS_DB_NAME: ${WP_DB_NAME:-wordpress}
+      WP_SITEURL: ${WP_SITEURL:-http://localhost:8080}
+      WP_BLOG_NAME: ${WP_BLOG_NAME:-The Super Ninety Four}
+      WP_ADMIN_USER: ${WP_ADMIN_USER:-suprxcivmarketplace}
+      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD:-Sx94eventsco5@}
+      WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL:-william@superninetyfour.com}
+    entrypoint:
+      - sh
+      - -c
+      - |
+        until [ -f /var/www/html/wp-config.php ] && [ -f /var/www/html/wp-includes/version.php ]; do
+          sleep 2
+        done
+        attempts=0
+        until wp core is-installed --path=/var/www/html 2>/dev/null; do
+          attempts=$$((attempts + 1))
+          if [ "$$attempts" -gt 60 ]; then
+            echo "WordPress installation failed" >&2
+            exit 1
+          fi
+          wp core install --path=/var/www/html \
+            --url="$${WP_SITEURL:-http://localhost:8080}" \
+            --title="$${WP_BLOG_NAME:-The Super Ninety Four}" \
+            --admin_user="$${WP_ADMIN_USER:-suprxcivmarketplace}" \
+            --admin_password="$${WP_ADMIN_PASSWORD:-Sx94eventsco5@}" \
+            --admin_email="$${WP_ADMIN_EMAIL:-william@superninetyfour.com}" \
+            --skip-email || true
+          sleep 2
+        done
+        echo "WordPress installed"
 
   nuxt-frontend:
     build:
@@ -48,7 +92,10 @@ services:
     environment:
       NUXT_PUBLIC_WP_GRAPHQL_ENDPOINT: http://wordpress:80/graphql
     depends_on:
-      - wordpress
+      wordpress:
+        condition: service_started
+      wordpress-setup:
+        condition: service_completed_successfully
 
 volumes:
   wordpress_data:
