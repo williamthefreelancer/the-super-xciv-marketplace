@@ -15,6 +15,7 @@ define( 'SUPER_NINETY_FOUR_VERSION', '1.0.0' );
 define( 'SUPER_NINETY_FOUR_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SUPER_NINETY_FOUR_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
+require_once SUPER_NINETY_FOUR_PLUGIN_PATH . 'includes/database.php';
 require_once SUPER_NINETY_FOUR_PLUGIN_PATH . 'includes/post-types.php';
 require_once SUPER_NINETY_FOUR_PLUGIN_PATH . 'includes/taxonomies.php';
 require_once SUPER_NINETY_FOUR_PLUGIN_PATH . 'includes/admin-dashboard.php';

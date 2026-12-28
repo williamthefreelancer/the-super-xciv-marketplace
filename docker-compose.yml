@@ -6,11 +6,11 @@ services:
       - "8080:80"
     environment:
       WORDPRESS_DB_HOST: mariadb:3306
-      WORDPRESS_DB_USER: ${WP_DB_USER:-bn_wordpress}
-      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD:-change-me-db}
+      WORDPRESS_DB_USER: ${WP_DB_USER:-suprxcivmarketplace}
+      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD:-Sx94eventsco5@}
       WORDPRESS_DB_NAME: ${WP_DB_NAME:-wordpress}
       WORDPRESS_ADMIN_USER: ${WP_ADMIN_USER:-suprxcivmarketplace}
-      WORDPRESS_ADMIN_PASSWORD: Sx94eventsco5@
+      WORDPRESS_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD:-Sx94eventsco5@}
       WORDPRESS_ADMIN_EMAIL: ${WP_ADMIN_EMAIL:-william@superninetyfour.com}
       WORDPRESS_DEBUG: "1"
       WORDPRESS_DEBUG_LOG: "1"
@@ -26,10 +26,10 @@ services:
     image: mariadb:latest
     restart: unless-stopped
     environment:
-      MYSQL_USER: ${WP_DB_USER:-bn_wordpress}
-      MYSQL_PASSWORD: ${WP_DB_PASSWORD:-change-me-db}
-      MYSQL_DATABASE: ${WP_DB_NAME:-wordpress}
-      MYSQL_ROOT_PASSWORD: ${WP_DB_ROOT_PASSWORD:-change-me-root}
+      MARIADB_USER: ${WP_DB_USER:-suprxcivmarketplace}
+      MARIADB_PASSWORD: ${WP_DB_PASSWORD:-Sx94eventsco5@}
+      MARIADB_DATABASE: ${WP_DB_NAME:-wordpress}
+      MARIADB_ROOT_PASSWORD: ${WP_DB_ROOT_PASSWORD:-change-me-root}
     volumes:
       - mariadb_data:/var/lib/mysql
     healthcheck:

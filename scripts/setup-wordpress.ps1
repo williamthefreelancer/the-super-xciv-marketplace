@@ -48,14 +48,28 @@ if (-not (Test-Path '.env')) {
     Write-Step '.env already exists'
 }
 
+$missingPaths = @()
 foreach ($path in @(
     'wp-content/themes/the-super-ninety-four-web-app-platform',
     'wp-content/plugins/woocommerce',
     'wp-content/plugins/wp-graphql'
 )) {
     if (-not (Test-Path $path)) {
-        throw "Missing project path: $path. Add the theme/plugins to the project first."
+        $missingPaths += $path
     }
+}
+
+$missingTheme = $missingPaths -contains 'wp-content/themes/the-super-ninety-four-web-app-platform'
+if ($missingTheme) {
+    throw "Missing required path: wp-content/themes/the-super-ninety-four-web-app-platform. Add the theme to the project first."
+}
+
+$missingPlugins = $missingPaths | Where-Object { $_ -ne 'wp-content/themes/the-super-ninety-four-web-app-platform' }
+if ($missingPlugins.Count -gt 0) {
+    Write-Host ""
+    Write-Host "WARNING: Missing plugin paths - $($missingPlugins -join ', ')" -ForegroundColor Yellow
+    Write-Host "WooCommerce and WPGraphQL plugins must be installed manually via WP Admin or WP-CLI after setup." -ForegroundColor Yellow
+    Write-Host ""
 }
 
 Write-Step 'Starting Docker Compose services'
@@ -107,7 +121,14 @@ if (-not $installed) {
 
 Write-Step 'Activating the custom theme and plugins'
 Invoke-WpCli -Container $container -Arguments @('theme', 'activate', 'the-super-ninety-four-web-app-platform')
-Invoke-WpCli -Container $container -Arguments @('plugin', 'activate', 'woocommerce', 'wp-graphql')
+
+if (Test-Path 'wp-content/plugins/woocommerce' -and Test-Path 'wp-content/plugins/wp-graphql') {
+    Invoke-WpCli -Container $container -Arguments @('plugin', 'activate', 'woocommerce', 'wp-graphql')
+} else {
+    Write-Host ""
+    Write-Host "Skipping plugin activation (woocommerce/wp-graphql not found locally). Activate them manually via WP Admin." -ForegroundColor Yellow
+    Write-Host ""
+}
 
 $blogName = (Invoke-WpCli -Container $container -Arguments @('option', 'get', 'blogname') -SkipWooCommerce) | Out-String
 $blogName = $blogName.Trim()

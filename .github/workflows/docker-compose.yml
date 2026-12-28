@@ -22,10 +22,10 @@ jobs:
       mariadb:
         image: mariadb:latest
         env:
-          MYSQL_USER: ${{ env.WP_DB_USER }}
-          MYSQL_PASSWORD: ${{ env.WP_DB_PASSWORD }}
-          MYSQL_DATABASE: ${{ env.WP_DB_NAME }}
-          MYSQL_ROOT_PASSWORD: ${{ env.WP_DB_ROOT_PASSWORD }}
+          MARIADB_USER: ${{ env.WP_DB_USER }}
+          MARIADB_PASSWORD: ${{ env.WP_DB_PASSWORD }}
+          MARIADB_DATABASE: ${{ env.WP_DB_NAME }}
+          MARIADB_ROOT_PASSWORD: ${{ env.WP_DB_ROOT_PASSWORD }}
         ports: ["3306:3306"]
         options: >-
           --health-cmd="mysqladmin ping -h 127.0.0.1"
@@ -49,7 +49,7 @@ jobs:
 
       - name: Start WordPress + Nuxt stack
         run: |
-          docker compose up -d wordpress nuxt-frontend
+          docker compose up -d --build wordpress nuxt-frontend
 
       - name: Wait for services to be ready
         run: |
