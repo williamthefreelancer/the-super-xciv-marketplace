@@ -366,5 +366,3 @@ function tsn_send_notification_template( $template_key, $data ) {
 
     return $notifications->send( $template_key, $data );
 }
-
-new TSN_Notification_Templates();
