@@ -54,6 +54,8 @@ function the_super_ninety_four_web_app_platform_setup() {
 
     add_image_size( 'tsn-card', 400, 300, true );
     add_image_size( 'tsn-hero', 1920, 800, true );
+
+    load_theme_textdomain( 'the-super-ninety-four-web-app-platform', get_template_directory() . '/languages' );
 }
 add_action( 'after_setup_theme', 'the_super_ninety_four_web_app_platform_setup' );
 
