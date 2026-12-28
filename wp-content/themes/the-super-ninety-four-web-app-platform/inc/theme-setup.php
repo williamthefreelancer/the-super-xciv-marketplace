@@ -17,6 +17,8 @@ require_once __DIR__ . '/cors.php';
  * Theme setup.
  */
 function the_super_ninety_four_web_app_platform_setup() {
+    load_theme_textdomain( 'the-super-ninety-four-web-app-platform', get_template_directory() . '/languages' );
+
     add_theme_support( 'title-tag' );
     add_theme_support( 'post-thumbnails' );
     add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
@@ -54,8 +56,6 @@ function the_super_ninety_four_web_app_platform_setup() {
 
     add_image_size( 'tsn-card', 400, 300, true );
     add_image_size( 'tsn-hero', 1920, 800, true );
-
-    load_theme_textdomain( 'the-super-ninety-four-web-app-platform', get_template_directory() . '/languages' );
 }
 add_action( 'after_setup_theme', 'the_super_ninety_four_web_app_platform_setup' );
 
