@@ -1,0 +1,24 @@
+{
+    "apiVersion": 3,
+    "name": "super-ninety-four/multi-step-form",
+    "title": "Multi Step Form",
+    "category": "widgets",
+    "description": "A multi-step form block for bookings, registrations, and checkouts.",
+    "attributes": {
+        "steps": {
+            "type": "array",
+            "default": []
+        },
+        "submitButtonText": {
+            "type": "string",
+            "default": "Submit"
+        }
+    },
+    "supports": {
+        "html": false,
+        "align": false
+    },
+    "editorScript": "file:./index.js",
+    "editorStyle": "file:./index.css",
+    "style": "file:./style.css"
+}

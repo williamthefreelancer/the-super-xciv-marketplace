@@ -12,6 +12,53 @@ mariadb_data/
 Thumbs.db
 *.log
 
-# Dependencies
+# IDE
+.vscode/
+.idea/
+
+# Kilo agent config
+.kilo/
+
+# Code workspaces
+*.code-workspace
+
+# Default WordPress themes (not part of this project)
+wp-content/themes/twentytwenty*/
+wp-content/themes/ipsum/
+
+# Plugin READMEs
+wp-content/plugins/README.md
+wp-content/plugins/*/README.md
+
+# WordPress core (not part of this project)
+wp-admin/
+wp-includes/
+wp-*.php
+xmlrpc.php
+index.php
+license.txt
+readme.html
+wp-links-opml.php
+wp-settings.php
+
+# WordPress content - third party / vendor
+wp-content/plugins/*/vendor/
+wp-content/themes/*/vendor/
+
+# WordPress uploads / cache / runtime
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+
+# Optional / local
+phpunit.xml.cache
+.wp-env.json
+wp-config-local.php
+*.sql
+*.tar.gz
+
+# Nuxt build outputs (root level)
+.nuxt/
+.output/
+dist/
 node_modules/
-vendor/

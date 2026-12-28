@@ -19,7 +19,49 @@ class The_Super_Ninety_Four_Marketplace {
      */
     public static function init() {
         add_action( 'init', array( __CLASS__, 'register_post_types' ) );
+        add_action( 'rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
         add_action( 'woocommerce_before_my_account', array( __CLASS__, 'vendor_dashboard_notice' ) );
+    }
+
+    /**
+     * Register REST routes for marketplace templates/pages.
+     */
+    public static function register_rest_routes() {
+        register_rest_route( 'snf/v1', '/marketplace/listings', array(
+            'methods'             => 'GET',
+            'callback'            => array( __CLASS__, 'rest_listings' ),
+            'permission_callback' => '__return_true',
+        ) );
+        register_rest_route( 'snf/v1', '/marketplace/services', array(
+            'methods'             => 'GET',
+            'callback'            => array( __CLASS__, 'rest_services' ),
+            'permission_callback' => '__return_true',
+        ) );
+        register_rest_route( 'snf/v1', '/marketplace/vendor/(?P<id>\d+)', array(
+            'methods'             => 'GET',
+            'callback'            => array( __CLASS__, 'rest_vendor' ),
+            'permission_callback' => '__return_true',
+        ) );
+    }
+
+    public static function rest_listings() {
+        return rest_ensure_response( array(
+            array( 'id' => 1, 'title' => 'Sample Listing', 'price' => 29.99, 'vendor' => 'Vendor A' ),
+        ) );
+    }
+
+    public static function rest_services() {
+        return rest_ensure_response( array(
+            array( 'id' => 1, 'title' => 'Sample Service', 'price' => 49.99, 'vendor' => 'Vendor B' ),
+        ) );
+    }
+
+    public static function rest_vendor( $request ) {
+        return rest_ensure_response( array(
+            'id'    => (int) $request['id'],
+            'name'  => 'Sample Vendor',
+            'listings' => array( 1 ),
+        ) );
     }
 
     /**

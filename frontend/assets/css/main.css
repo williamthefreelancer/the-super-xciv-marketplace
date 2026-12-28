@@ -1,0 +1,26 @@
+/* Nuxt frontend base styles */
+html {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  background: #FFFFFF;
+  color: #0F172A;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.marketplace-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}

@@ -1,18 +1,631 @@
 /*
 Theme Name: the-super-ninety-four-web-app-platform
-Theme URI: https://example.com/the-super-ninety-four-web-app-platform
+Theme URI: http://localhost:8080
 Author: the-super-ninety-four-web-app-platform
-Author URI: https://example.com
-Description: Headless WordPress theme for the the-super-ninety-four-web-app-platform Nuxt frontend. Provides WPGraphQL support and theme scaffolding.
+Author URI: http://localhost:8080/wp-admin
+Description: Headless WordPress theme for the the-super-ninety-four-web-app-platform Nuxt frontend. Provides WPGraphQL support and theme scaffolding. Docker project site: http://localhost:8080. WP Admin: http://localhost:8080/wp-admin (User: suprxcivmarketplace, Email: william@superninetyfour.com).
 Version: 1.0.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: the-super-ninety-four-web-app-platform
-Tags: headless, graphql, custom-theme
+Tags: headless, graphql, custom-theme, marketplace, hospitality
 */
 
-/* Minimal theme styles - frontend is rendered by Nuxt */
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+body,
+header.wp-block-template-part,
+footer.wp-block-template-part,
+.woocommerce,
+.woocommerce-page {
+  background: linear-gradient(180deg, #815B5A 0%, #4E3737 36.06%, #1B1313 100%);
+  min-height: 100vh;
 }
+
+/* ===== Marketplace Homepage Styles ===== */
+
+.marketplace-section {
+  padding: 4rem 0;
+  position: relative;
+}
+
+.marketplace-section.dark {
+  background: #0F172A;
+  color: #FFFFFF;
+}
+
+.marketplace-section.light {
+  background: #FFFFFF;
+  color: #0F172A;
+}
+
+.marketplace-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.marketplace-section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.marketplace-section-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.marketplace-section-header p {
+  font-size: 1.125rem;
+  opacity: 0.9;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Hero Section */
+.marketplace-hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+}
+
+.marketplace-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.marketplace-hero .marketplace-container {
+  z-index: 1;
+  position: relative;
+  text-align: center;
+}
+
+.marketplace-hero .badge {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #D4AF37;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.marketplace-hero h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.marketplace-hero p.subtitle {
+  font-size: 1.25rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.6;
+}
+
+.marketplace-hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: #D4AF37;
+  color: #0F172A;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #B89B2F;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Two-column layout */
+.marketplace-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .marketplace-two-col {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.marketplace-hero h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.marketplace-hero p {
+  font-size: 1.125rem;
+  opacity: 0.9;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+/* Feature Grid */
+.marketplace-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.marketplace-feature-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.75rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.marketplace-feature-card:hover {
+  border-color: #D4AF37;
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.marketplace-feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.marketplace-feature-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.marketplace-feature-card p {
+  font-size: 0.9375rem;
+  opacity: 0.7;
+  line-height: 1.6;
+}
+
+/* Commission Section */
+.marketplace-commission {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  color: #FFFFFF;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+  text-align: center;
+  margin: 2rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.marketplace-commission::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: repeating-conic-gradient(from 0deg, transparent 0%, rgba(212, 175, 55, 0.03) 10%);
+  pointer-events: none;
+}
+
+.marketplace-commission h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.marketplace-commission p {
+  font-size: 1.125rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.commission-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #D4AF37;
+  padding: 1.5rem 2rem;
+  border-radius: 0.75rem;
+  font-size: 3rem;
+  font-weight: 900;
+  position: relative;
+  z-index: 1;
+}
+
+.commission-badge sup {
+  font-size: 1rem;
+  font-weight: 600;
+  top: -1em;
+}
+
+/* CTA Section */
+.marketplace-cta {
+  text-align: center;
+  padding: 5rem 0;
+  background: #F8FAFC;
+}
+
+.marketplace-cta h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.marketplace-cta p {
+  font-size: 1.125rem;
+  opacity: 0.7;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Invite Section */
+.marketplace-invite {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.marketplace-invite h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.marketplace-invite p {
+  opacity: 0.7;
+  margin-bottom: 2rem;
+}
+
+/* Header navigation updates */
+.marketplace-nav a {
+  color: #0F172A;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.marketplace-nav a:hover {
+  background: #F1F5F9;
+}
+
+.marketplace-nav a.invite-btn {
+  background: #D4AF37;
+  color: #0F172A;
+}
+
+.marketplace-nav a.invite-btn:hover {
+  background: #B89B2F;
+  color: #0F172A;
+}
+
+/* Product card updates */
+.wp-block-the-super-ninety-four-product-card {
+  border: 1px solid #e2e8f0;
+  padding: 1.5rem;
+  background: #ffffff;
+  margin-bottom: 1.5rem;
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.wp-block-the-super-ninety-four-product-card:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.wp-block-the-super-ninety-four-product-card .product-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.wp-block-the-super-ninety-four-product-card .product-price {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.wp-block-the-super-ninety-four-product-card button {
+  background-color: var(--wp--preset--color--primary);
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.wp-block-the-super-ninety-four-product-card button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .marketplace-hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .marketplace-hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+  }
+  
+  .commission-badge {
+    font-size: 2rem;
+    padding: 1rem 1.5rem;
+  }
+}
+
+/* ===== Header Design ===== */
+.superfour-header {
+  position: sticky !important;
+  top: 0;
+  z-index: 1000 !important;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.superfour-header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.superfour-header__content {
+  align-items: center !important;
+  gap: 2rem;
+}
+
+.superfour-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.superfour-header__logo-mark {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.superfour-header__site-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2;
+}
+
+.superfour-header__site-name {
+  font-family: 'League Script', cursive !important;
+  color: #FFFFFF !important;
+  white-space: nowrap;
+}
+
+.superfour-header__logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.superfour-header__logo-link:hover {
+  opacity: 0.9;
+}
+
+.superfour-header__nav .superfour-header__nav-link {
+  color: #FFFFFF !important;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+  opacity: 0.9;
+}
+
+.superfour-header__nav .superfour-header__nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  opacity: 1;
+}
+
+.superfour-header__invite-btn {
+  background: #D4AF37 !important;
+  color: #0F172A !important;
+  font-weight: 700 !important;
+}
+
+.superfour-header__invite-btn:hover {
+  background: #B89B2F !important;
+  color: #0F172A !important;
+}
+
+.superfour-header__actions .superfour-header__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.superfour-header__btn-invite {
+  background: #D4AF37;
+  color: #0F172A;
+}
+
+.superfour-header__btn-invite:hover {
+  background: #B89B2F;
+  transform: translateY(-1px);
+}
+
+.superfour-header__btn-cart {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  padding: 0.6rem;
+  min-width: 44px;
+  justify-content: center;
+}
+
+.superfour-header__btn-cart:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.superfour-header__cart-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  background: #10B981;
+  color: #FFFFFF;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.25rem;
+}
+
+.superfour-header__btn-cart {
+  position: relative;
+}
+
+.superfour-header__menu-toggle {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: none;
+}
+
+.superfour-header__menu-toggle svg {
+  width: 24px;
+  height: 24px;
+}
+
+.wp-block-navigation__responsive-container-close svg,
+.wp-block-navigation__responsive-container-open svg {
+  color: #FFFFFF;
+  fill: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+  .superfour-header__nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #0F172A;
+    padding: 1rem 1.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1001;
+  }
+
+  .superfour-header__nav .superfour-header__nav-link {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  .superfour-header__actions .superfour-header__btn-invite {
+    display: none;
+  }
+
+  .superfour-header__menu-toggle {
+    display: block;
+  }
+
+  .superfour-header__content {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+
+body { margin:0; font-family:'Open Sans',system-ui,sans-serif; font-weight:700; color:#FFFFFF; background:linear-gradient(180deg,#815B5A 0%,#4E3737 36.06%,#1B1313 100%); min-height:100vh; }
+header.wp-block-template-part,footer.wp-block-template-part,.woocommerce,.woocommerce-page,.marketplace-section,.marketplace-hero,.marketplace-cta,.marketplace-invite{background:transparent !important;}
+h1,h2,h3,h4,h5,h6{font-family:'League Script',cursive;color:#FFFFFF;}
+p,span,li,a{color:#FFFFFF;}
+
+.wp-block-query,.wp-block-post,.wp-block-group,.marketplace-container{background:linear-gradient(180deg,#815B5A 0%,#4E3737 36.06%,#1B1313 100%);}
